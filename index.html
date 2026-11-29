@@ -147,6 +147,31 @@ table.asset tfoot td.num{text-align:center;}
 .ws-del-item .btn-del.armed{background:#e03131;color:#fff;border-color:#e03131;font-weight:700;}
 .ws-del-item.locked{opacity:.7;}
 
+/* ===== 🎤 一句话填表 ===== */
+.btn-voice{background:var(--color-primary-soft);color:var(--color-primary);border-color:#dcd9ff;font-weight:650;}
+.btn-voice:hover{background:#e3e0ff;}
+.modal.voice-modal{width:540px;max-height:92dvh;}
+.voice-tip{font-size:12px;line-height:1.7;color:var(--color-gray-700);background:var(--color-surface-sunken);border:1px solid var(--color-border);border-radius:8px;padding:8px 10px;margin-bottom:10px;}
+.voice-example{display:inline-block;margin-top:3px;font-family:'SFMono-Regular',Consolas,monospace;font-size:11.5px;color:var(--color-primary);background:#fff;border:1px dashed #c9c4ff;border-radius:5px;padding:2px 6px;}
+.voice-input{width:100%;min-height:84px;resize:vertical;font-size:16px;line-height:1.5;font-family:inherit;padding:9px 10px;border-radius:8px;border:1px solid var(--color-border-strong);background:#fff;color:var(--color-ink);}
+.voice-input:focus{outline:none;border-color:var(--color-focus);box-shadow:0 0 0 3px rgba(99,91,255,.18);}
+.voice-target{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:10px 0;font-size:12px;color:var(--color-gray-700);}
+.voice-target select{height:30px;font-size:12.5px;font-family:inherit;border:1px solid var(--color-border-strong);border-radius:7px;background:#fff;color:var(--color-ink);padding:0 6px;max-width:140px;}
+.voice-target label{display:inline-flex;align-items:center;gap:4px;}
+.voice-bar{display:flex;gap:8px;align-items:center;}
+.voice-bar .btn{height:30px;font-size:12.5px;}
+.vr-hint{font-size:12px;color:var(--color-gray-500);padding:14px 4px;text-align:center;}
+.vr-count{font-size:11.5px;color:var(--color-success);font-weight:600;margin:10px 0 4px;}
+.vr-row{display:flex;align-items:center;gap:8px;padding:4px 2px;border-bottom:1px solid var(--color-border);}
+.vr-label{flex:0 0 82px;font-size:12px;font-weight:600;color:var(--color-gray-700);}
+.vr-label.hit{color:var(--color-success);}
+.vr-input{flex:1;min-width:0;height:30px;font-size:16px;font-family:inherit;padding:0 8px;border:1px solid var(--color-border-strong);border-radius:7px;background:#fff;color:var(--color-ink);}
+.vr-input:focus{outline:none;border-color:var(--color-focus);box-shadow:0 0 0 3px rgba(99,91,255,.18);}
+.vr-input.empty{background:var(--color-gray-50);color:var(--color-gray-400);}
+.vr-match{font-size:12px;padding:7px 9px;border-radius:7px;margin:8px 0 2px;}
+.vr-match.ok{background:#e8f8ef;color:#16794c;border:1px solid #bfe8cf;}
+.vr-match.miss{background:#fff5e6;color:#a35c00;border:1px solid #f6d9a8;}
+
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--color-brand-dark);color:#fff;padding:8px 16px;border-radius:8px;font-size:12.5px;z-index:80;opacity:0;transition:.2s;pointer-events:none;bottom:calc(20px + env(safe-area-inset-bottom));}
 .toast.show{opacity:1;}
 
@@ -220,16 +245,17 @@ table.asset.maidan-new .cfg-input{width:58px;}
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="巴奴会员">
-<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjoi5be05aW05Lya5ZGYIiwic2hvcnRfbmFtZSI6IuW3tOWltOS8muWRmCIsImRlc2NyaXB0aW9uIjoi5aSa5Lya5ZGY6LWE5Lqn6L+96Liq77yI56ev5YiGIC8g5Lmw5Y2VIC8g5o6S6Zif5Yi477yJ5a6e5pe26L+96Liq6Z2i5p2/Iiwic3RhcnRfdXJsIjoiLj92PTg2Iiwic2NvcGUiOiIuIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJvcmllbnRhdGlvbiI6ImFueSIsImJhY2tncm91bmRfY29sb3IiOiIjZmFmYmZjIiwidGhlbWVfY29sb3IiOiIjNjM1YmZmIiwiaWNvbnMiOlt7InNyYyI6Imljb24ucG5nIiwic2l6ZXMiOiIxODB4MTgwIiwidHlwZSI6ImltYWdlL3BuZyIsInB1cnBvc2UiOiJhbnkgbWFza2FibGUifV19">
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjoi5be05aW05Lya5ZGYIiwic2hvcnRfbmFtZSI6IuW3tOWltOS8muWRmCIsImRlc2NyaXB0aW9uIjoi5aSa5Lya5ZGY6LWE5Lqn6L+96Liq77yI56ev5YiGIC8g5Lmw5Y2VIC8g5o6S6Zif5Yi477yJ5a6e5pe26L+96Liq6Z2i5p2/Iiwic3RhcnRfdXJsIjoiLj92PTg3Iiwic2NvcGUiOiIuIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJvcmllbnRhdGlvbiI6ImFueSIsImJhY2tncm91bmRfY29sb3IiOiIjZmFmYmZjIiwidGhlbWVfY29sb3IiOiIjNjM1YmZmIiwiaWNvbnMiOlt7InNyYyI6Imljb24ucG5nIiwic2l6ZXMiOiIxODB4MTgwIiwidHlwZSI6ImltYWdlL3BuZyIsInB1cnBvc2UiOiJhbnkgbWFza2FibGUifV19">
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAC5klEQVR4nO3cQW7bQBAAQSrIL+2b+Swe80/lqnMQizPtqhcQO+31EiL28fXxfB4Q8evuB4D/SdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFJ+H8tcf+5+gp/n/DzWeGy4TlfEc5zD4x4dtJDnOoeGPfYMLebZrqFHv5FBT10s5s9pXNATF4k98xoV9LTFYd/cxgQ9aVHYO78RQU9ZDPbP8fagJywCnXneHjRkgr77r5neXO3QpAialNuCdtxou246dtihSVn3PXThqzT/nb6PHZoUQZMiaFIETYqgSRE0KYImRdCkCJqUtb8UTr0XovTs18LPe+3QpAiaFEGTImhS1r4Ubnlh8fnoe9mhSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KWuvAttyx/LmZ7+WXLf2yg5NiqBJETQpgiZl7UvhlhcW90O/lx2aFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTsvYqsC13LG9+9mvJdWuv7NCkCJoUQZMiaFLWvhRueWFxP/R72aFJETQpgiZF0KQImhRBkyJoUgRNiqBJWftL4RZbftGssEOTclvQWz5yZ9d87dCkCJqUW4N27Gg6bzxO2qFJuT1ou3TL+fnDg56wCHTmOCLoKYvB/vmNCXrSorB3bqOCnrY47JvXuKAnLhJ75jQy6KmLxfz5PL4+ns9jOF+szXEODXlV0K/E/X7n8IhXBw0rz9DwLwRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETRHyV+2bFUdfdXCgQAAAABJRU5ErkJggg==">
 </head>
 <body>
-<div class="ver-tag" id="verTag">v86</div>
+<div class="ver-tag" id="verTag">v87</div>
 <div class="container">
   <div class="ws-bar" id="tabs"></div>
   <div class="table-wrap" id="tableMount"></div>
   <div class="action-bar">
     <button class="btn btn-gear" id="btnSettings" title="设置" aria-label="设置">⚙</button>
+    <button class="btn btn-voice" id="btnVoice" title="说一句话自动填表">🎤 一句话填表</button>
     <input type="file" id="fileInput" accept="application/json,.json" style="display:none">
   </div>
 </div>
@@ -271,6 +297,31 @@ table.asset.maidan-new .cfg-input{width:58px;}
     <div id="formulaBody"></div>
     <div class="modal-actions">
       <button class="btn btn-primary" id="btnFormulaClose">关闭</button>
+    </div>
+  </div>
+</div>
+<div class="modal-overlay" id="voiceModal">
+  <div class="modal voice-modal">
+    <h3>🎤 一句话填表</h3>
+    <div class="voice-tip">
+      点下面的输入框，再按手机键盘上的<b>麦克风</b>说话；也可以直接打字。<br>
+      <b>改已有的人时，先说他的微信名</b>，再说要改的内容。<br>
+      例如：<span class="voice-example" id="voiceExample">小鱼 积分3200 余额159 等级V6 主卡 生日08-15</span>
+    </div>
+    <textarea id="voiceText" class="voice-input" placeholder="在这里说话（点一下，再按键盘上的麦克风）"></textarea>
+    <div class="voice-target">
+      <label>填到 <select id="voiceTarget"></select></label>
+      <label><input type="radio" name="voiceMode" value="update" checked> 修改已有的人（默认）</label>
+      <label><input type="radio" name="voiceMode" value="add"> 新增一行</label>
+    </div>
+    <div class="voice-bar">
+      <button class="btn btn-primary" id="btnVoiceParse">自动识别</button>
+      <span style="font-size:11.5px;color:var(--color-gray-500)">识别后可逐格修改，再确认填入</span>
+    </div>
+    <div id="voiceResults"><div class="vr-hint">说一句话或输入文字，然后点「自动识别」</div></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="btnVoiceCancel">取消</button>
+      <button class="btn btn-primary" id="btnVoiceApply">确认填入</button>
     </div>
   </div>
 </div>
@@ -1088,6 +1139,197 @@ function importData(file){
 document.getElementById('btnExport').addEventListener('click',exportData);
 document.getElementById('btnImport').addEventListener('click',()=>document.getElementById('fileInput').click());
 document.getElementById('fileInput').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)importData(f);e.target.value='';});
+
+// ---- 🎤 一句话填表：语音/打字 → 拆字段 → 预览 → 写入 ----
+const VOICE_ALIAS_MAP = (() => {
+  const m = {};
+  const put = (k, arr) => arr.forEach(a => { m[a] = k; });
+  put('微信', ['微信名', '微信', '名字', '姓名', '昵称']);
+  put('登录', ['登录', '登陆']);
+  put('排队券', ['排队券', '排队']);
+  put('85券', ['85券', '八五券']);
+  put('积分', ['积分']);
+  put('买单', ['买单']);
+  put('手机号', ['手机号', '手机', '电话']);
+  put('余额', ['卡余额', '余额']);
+  put('生日券', ['生日券']);
+  put('生日', ['生日']);
+  put('保级日', ['保级日', '到期日', '保级', '到期']);
+  put('成长值', ['成长值', '成长']);
+  put('等级', ['等级', '级别']);
+  put('主副卡', ['主副卡', '主卡', '副卡']);
+  put('券码', ['券码', '备注']);
+  put('原价', ['原价', '消费金额']);
+  put('酒水', ['酒水']);
+  put('优惠额', ['优惠额', '优惠']);
+  put('券面值', ['券面值', '面值']);
+  put('券成本', ['券成本']);
+  put('手续费率', ['手续费率', '费率']);
+  put('会员卡', ['会员卡']);
+  put('折扣', ['折扣']);
+  return m;
+})();
+const VOICE_ALIAS_KEYS = Object.keys(VOICE_ALIAS_MAP).sort((a, b) => b.length - a.length);
+const VOICE_RE = new RegExp('(' + VOICE_ALIAS_KEYS.map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'g');
+
+function voiceClean(s) {
+  return String(s == null ? '' : s)
+    .replace(/^[\s,，。;；:：、\-—]+/, '')
+    .replace(/^(是|为|等于|有|记成|记做|记|填成|填|设成|改成|共|约|拿到|用掉|还剩|剩)+/, '')
+    .replace(/[\s,，。;；、]+$/, '')
+    .trim();
+}
+function voiceValue(f, raw) {
+  const k = f.key;
+  if (k === '主副卡') {
+    const m = raw.match(/主卡|副卡|主|副/);
+    return m ? (m[0].indexOf('副') >= 0 ? '副卡' : '主卡') : '';
+  }
+  if (k === '等级') {
+    const m = raw.match(/(?:VIP|V|v)\s*\d+|肚神|钻石|黄金/i);
+    return m ? m[0].toUpperCase().replace(/\s+/g, '') : voiceClean(raw).slice(0, 10);
+  }
+  if (k === '生日') {
+    const m = String(raw).replace(/\s/g, '').match(/(\d{1,2})[-.\/月](\d{1,2})/);
+    return m ? String(m[1]).padStart(2, '0') + '-' + String(m[2]).padStart(2, '0') : voiceClean(raw).slice(0, 10);
+  }
+  if (k === '保级日') {
+    const m = String(raw).replace(/\s/g, '').match(/(\d{4})[-.\/年](\d{1,2})[-.\/月](\d{1,2})/);
+    return m ? m[1] + '-' + String(m[2]).padStart(2, '0') + '-' + String(m[3]).padStart(2, '0') : voiceClean(raw).slice(0, 12);
+  }
+  if (k === '手机号') {
+    const m = String(raw).replace(/\s/g, '').match(/1\d{10}/);
+    return m ? m[0] : voiceClean(raw).slice(0, 15);
+  }
+  if (f.type === 'num' || f.type === 'points' || f.type === 'money' || f.type === 'pct' || f.type === 'discount') {
+    const m = String(raw).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? m[0] : '';
+  }
+  return voiceClean(raw).replace(/^(张|个|块|元|次|人|条|分)+/, '').trim();
+}
+function voiceParse(text, fields) {
+  const src = String(text || '').replace(/\r?\n/g, ' ').replace(/\s+/g, ' ');
+  const hits = []; let m; VOICE_RE.lastIndex = 0;
+  while ((m = VOICE_RE.exec(src)) !== null) {
+    hits.push({ key: VOICE_ALIAS_MAP[m[0]], alias: m[0], start: m.index, end: m.index + m[0].length });
+  }
+  const vals = {}, keys = fields.map(f => f.key);
+  hits.forEach((h, idx) => {
+    if (keys.indexOf(h.key) < 0) return;
+    let raw = src.slice(h.end, idx + 1 < hits.length ? hits[idx + 1].start : src.length);
+    if (h.key === '主副卡' || h.key === '等级') raw = h.alias + ' ' + raw;
+    const v = voiceValue(fields.find(x => x.key === h.key), voiceClean(raw));
+    if (v !== '' && v != null) vals[h.key] = v;
+  });
+  if (keys.indexOf('微信') >= 0 && vals['微信'] == null) {
+    const head = voiceClean(hits.length ? src.slice(0, hits[0].start) : src)
+      .replace(/^(帮我|请|麻烦)?(记一下|记录一下|记录|新增|添加|加一条|新建|填一下|录入|记)+/, '')
+      .replace(/^(一条|一行|一条记录)/, '').trim();
+    if (head && !/^\d+$/.test(head)) vals['微信'] = head.slice(0, 20);
+  }
+  if (keys.indexOf('等级') >= 0 && vals['等级'] == null) {
+    const mm = src.match(/(?:VIP|V|v)\s*\d+|肚神/i);
+    if (mm) vals['等级'] = mm[0].toUpperCase().replace(/\s+/g, '');
+  }
+  return vals;
+}
+function voiceBlankRow(ws) {
+  const fs = ws.fields || FIELDS, row = {};
+  fs.forEach(x => { row[x.key] = (ws.rowDefaults && ws.rowDefaults[x.key] != null) ? ws.rowDefaults[x.key] : ''; });
+  return row;
+}
+function voiceFindRow(ws, name) {
+  const n = String(name || '').trim();
+  if (!n || !ws) return null;
+  return ws.rows.find(r => String(r['微信'] || '').trim() === n)
+      || ws.rows.find(r => String(r['微信'] || '').indexOf(n) >= 0)
+      || ws.rows.find(r => { const x = String(r['微信'] || '').trim(); return x && n.indexOf(x) >= 0; });
+}
+function voiceCollectPreview() {
+  const vals = {};
+  document.querySelectorAll('#voiceResults .vr-input').forEach(inp => { const t = inp.value.trim(); if (t) vals[inp.dataset.key] = t; });
+  return vals;
+}
+function voiceRenderPreview(fields, parsed, ws) {
+  const n = Object.keys(parsed).length;
+  let tip = '';
+  const mode = document.querySelector('input[name="voiceMode"]:checked').value;
+  if (mode === 'update') {
+    const name = String(parsed['微信'] || '').trim();
+    if (!name) tip = '<div class="vr-match miss">还没说出微信名，没法定位要改哪一行——补个名字再识别一次</div>';
+    else {
+      const row = voiceFindRow(ws, name);
+      tip = row
+        ? '<div class="vr-match ok">将修改：<b>' + escapeHtml(String(row['微信'] || name)) + '</b> 那一行（只改下面有内容的格子）</div>'
+        : '<div class="vr-match miss">没找到「' + escapeHtml(name) + '」。核对一下名字，或改选「新增一行」</div>';
+    }
+  }
+  document.getElementById('voiceResults').innerHTML =
+    tip + '<div class="vr-count">识别到 ' + n + ' 个字段（灰色的没识别到，可以直接补填）</div>' +
+    fields.map(f => {
+      const v = parsed[f.key] == null ? '' : parsed[f.key];
+      return '<div class="vr-row"><span class="vr-label' + (v !== '' ? ' hit' : '') + '">' + escapeHtml(f.label) + '</span>' +
+        '<input class="vr-input' + (v === '' ? ' empty' : '') + '" data-key="' + escapeHtml(f.key) + '" value="' + escapeHtml(v) + '" placeholder="留空 = 不填这一格"></div>';
+    }).join('');
+}
+function openVoice() {
+  const ws = activeWs(), sel = document.getElementById('voiceTarget');
+  sel.innerHTML = state.worksheets.map(w => '<option value="' + w.id + '"' + (w.id === ws.id ? ' selected' : '') + '>' + escapeHtml(w.name) + '</option>').join('');
+  const isMaidan = ws.fields && ws.fields[0] && ws.fields[0].key === '原价';
+  document.getElementById('voiceExample').textContent = isMaidan ? '原价500 酒水80' : '小鱼 积分3200 余额159 等级V6 主卡 生日08-15';
+  document.getElementById('voiceText').value = '';
+  document.getElementById('voiceResults').innerHTML = '<div class="vr-hint">说一句话或输入文字，然后点「自动识别」</div>';
+  document.getElementById('voiceModal').classList.add('open');
+  setTimeout(() => { document.getElementById('voiceText').focus(); }, 80);
+}
+function closeVoice() { document.getElementById('voiceModal').classList.remove('open'); }
+
+document.getElementById('btnVoice').addEventListener('click', openVoice);
+document.getElementById('btnVoiceCancel').addEventListener('click', closeVoice);
+document.getElementById('voiceModal').addEventListener('click', e => { if (e.target.id === 'voiceModal') closeVoice(); });
+document.getElementById('btnVoiceParse').addEventListener('click', () => {
+  const text = document.getElementById('voiceText').value.trim();
+  if (!text) { toast('先说一句话或输入文字'); return; }
+  const ws = state.worksheets.find(w => w.id === document.getElementById('voiceTarget').value) || activeWs();
+  const F = (ws.fields || FIELDS).filter(f => !f.compute);
+  voiceRenderPreview(F, voiceParse(text, F), ws);
+});
+document.querySelectorAll('input[name="voiceMode"]').forEach(el => el.addEventListener('change', () => {
+  const r = document.getElementById('voiceResults');
+  if (!r.querySelector('.vr-row')) return;
+  const ws = state.worksheets.find(w => w.id === document.getElementById('voiceTarget').value) || activeWs();
+  voiceRenderPreview((ws.fields || FIELDS).filter(f => !f.compute), voiceCollectPreview(), ws);
+}));
+document.getElementById('voiceTarget').addEventListener('change', () => {
+  const r = document.getElementById('voiceResults');
+  if (r.querySelector('.vr-row')) r.innerHTML = '<div class="vr-hint">目标表已切换，请重新点「自动识别」</div>';
+});
+document.getElementById('btnVoiceApply').addEventListener('click', () => {
+  const ws = state.worksheets.find(w => w.id === document.getElementById('voiceTarget').value);
+  if (!ws) return;
+  const F = ws.fields || FIELDS;
+  const mode = document.querySelector('input[name="voiceMode"]:checked').value;
+  const vals = {};
+  document.querySelectorAll('#voiceResults .vr-input').forEach(inp => {
+    const k = inp.dataset.key, f = F.find(x => x.key === k), t = inp.value.trim();
+    if (!f || f.compute || t === '') return;
+    vals[k] = (f.type === 'num' || f.type === 'points' || f.type === 'money' || f.type === 'discount' || f.type === 'pct') ? (Number(t) || 0) : t;
+  });
+  if (!Object.keys(vals).length) { toast('没有可填入的内容'); return; }
+  let row = null;
+  if (mode === 'update') {
+    const name = String(vals['微信'] || '').trim();
+    row = voiceFindRow(ws, name);
+    if (!row) { toast(name ? '没找到「' + name + '」，没有写入' : '先说出微信名，才能找到要改的人'); return; }
+  }
+  snapshot();
+  if (mode === 'update') Object.assign(row, vals);
+  else {
+    const nr = voiceBlankRow(ws); Object.assign(nr, vals); ws.rows.push(nr);
+  }
+  save(); renderTabs(); renderTable(); closeVoice();
+  toast((mode === 'update' ? '已修改 ' : '已新增 ') + Object.keys(vals).length + ' 个字段');
+});
 
 // ---- Init ----
 // 排队券自动重置已关闭，启动不再调用 checkClearOnLoad / scheduleClear
