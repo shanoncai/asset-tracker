@@ -156,6 +156,10 @@ table.asset tfoot td.num{text-align:center;}
 .voice-target{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:10px 0;font-size:12px;color:var(--color-gray-700);}
 .voice-target select{height:30px;font-size:12.5px;font-family:inherit;border:1px solid var(--color-border-strong);border-radius:7px;background:#fff;color:var(--color-ink);padding:0 6px;max-width:140px;}
 .voice-target label{display:inline-flex;align-items:center;gap:4px;}
+.voice-who{display:flex;align-items:center;gap:6px;margin:-2px 0 10px;font-size:12px;color:var(--color-gray-700);}
+.voice-who label{display:inline-flex;align-items:center;gap:5px;}
+.voice-who select{height:34px;font-size:14px;font-family:inherit;border:1px solid var(--color-border-strong);border-radius:7px;background:#fff;color:var(--color-ink);padding:0 8px;flex:1;min-width:0;}
+.voice-who[hidden]{display:none;}
 .voice-bar{display:flex;gap:8px;align-items:center;}
 .voice-bar .btn{height:30px;font-size:12.5px;}
 .vr-row{display:flex;align-items:center;gap:8px;padding:4px 2px;border-bottom:1px solid var(--color-border);}
@@ -243,11 +247,11 @@ table.asset.maidan-new .cfg-input{width:58px;}
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="巴奴会员">
-<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjoi5be05aW05Lya5ZGYIiwic2hvcnRfbmFtZSI6IuW3tOWltOS8muWRmCIsImRlc2NyaXB0aW9uIjoi5aSa5Lya5ZGY6LWE5Lqn6L+96Liq77yI56ev5YiGIC8g5Lmw5Y2VIC8g5o6S6Zif5Yi477yJ5a6e5pe26L+96Liq6Z2i5p2/Iiwic3RhcnRfdXJsIjoiLj92PTkwIiwic2NvcGUiOiIuIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJvcmllbnRhdGlvbiI6ImFueSIsImJhY2tncm91bmRfY29sb3IiOiIjZmFmYmZjIiwidGhlbWVfY29sb3IiOiIjNjM1YmZmIiwiaWNvbnMiOlt7InNyYyI6Imljb24ucG5nIiwic2l6ZXMiOiIxODB4MTgwIiwidHlwZSI6ImltYWdlL3BuZyIsInB1cnBvc2UiOiJhbnkgbWFza2FibGUifV19">
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjoi5be05aW05Lya5ZGYIiwic2hvcnRfbmFtZSI6IuW3tOWltOS8muWRmCIsImRlc2NyaXB0aW9uIjoi5aSa5Lya5ZGY6LWE5Lqn6L+96Liq77yI56ev5YiGIC8g5Lmw5Y2VIC8g5o6S6Zif5Yi477yJ5a6e5pe26L+96Liq6Z2i5p2/Iiwic3RhcnRfdXJsIjoiLj92PTkxIiwic2NvcGUiOiIuIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJvcmllbnRhdGlvbiI6ImFueSIsImJhY2tncm91bmRfY29sb3IiOiIjZmFmYmZjIiwidGhlbWVfY29sb3IiOiIjNjM1YmZmIiwiaWNvbnMiOlt7InNyYyI6Imljb24ucG5nIiwic2l6ZXMiOiIxODB4MTgwIiwidHlwZSI6ImltYWdlL3BuZyIsInB1cnBvc2UiOiJhbnkgbWFza2FibGUifV19">
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAC5klEQVR4nO3cQW7bQBAAQSrIL+2b+Swe80/lqnMQizPtqhcQO+31EiL28fXxfB4Q8evuB4D/SdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFJ+H8tcf+5+gp/n/DzWeGy4TlfEc5zD4x4dtJDnOoeGPfYMLebZrqFHv5FBT10s5s9pXNATF4k98xoV9LTFYd/cxgQ9aVHYO78RQU9ZDPbP8fagJywCnXneHjRkgr77r5neXO3QpAialNuCdtxou246dtihSVn3PXThqzT/nb6PHZoUQZMiaFIETYqgSRE0KYImRdCkCJqUtb8UTr0XovTs18LPe+3QpAiaFEGTImhS1r4Ubnlh8fnoe9mhSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KWuvAttyx/LmZ7+WXLf2yg5NiqBJETQpgiZl7UvhlhcW90O/lx2aFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTsvYqsC13LG9+9mvJdWuv7NCkCJoUQZMiaFLWvhRueWFxP/R72aFJETQpgiZF0KQImhRBkyJoUgRNiqBJWftL4RZbftGssEOTclvQWz5yZ9d87dCkCJqUW4N27Gg6bzxO2qFJuT1ou3TL+fnDg56wCHTmOCLoKYvB/vmNCXrSorB3bqOCnrY47JvXuKAnLhJ75jQy6KmLxfz5PL4+ns9jOF+szXEODXlV0K/E/X7n8IhXBw0rz9DwLwRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETRHyV+2bFUdfdXCgQAAAABJRU5ErkJggg==">
 </head>
 <body>
-<div class="ver-tag" id="verTag">v90</div>
+<div class="ver-tag" id="verTag">v91</div>
 <div class="container">
   <div class="ws-bar" id="tabs"></div>
   <div class="table-wrap" id="tableMount"></div>
@@ -306,6 +310,9 @@ table.asset.maidan-new .cfg-input{width:58px;}
       <label>填到 <select id="voiceTarget"></select></label>
       <label><input type="radio" name="voiceMode" value="update" checked> 修改</label>
       <label><input type="radio" name="voiceMode" value="add"> 新增</label>
+    </div>
+    <div class="voice-who" id="voiceWhoWrap">
+      <label>改谁 <select id="voiceWho"></select></label>
     </div>
     <div id="voiceResults"></div>
     <div class="modal-actions">
@@ -1168,6 +1175,42 @@ function voiceClean(s) {
     .replace(/[\s,，。;；、]+$/, '')
     .trim();
 }
+// 中文数字 → 阿拉伯数字串："三"→3、"三千二"→3200、"三二零零"→3200、"十五"→15
+function voiceCN2Num(s) {
+  const t = String(s == null ? '' : s).replace(/[\s,，]/g, '');
+  if (!t) return '';
+  const dmap = { '零':0,'〇':0,'洞':0,'一':1,'幺':1,'二':2,'两':2,'三':3,'四':4,'五':5,'六':6,'七':7,'拐':7,'八':8,'九':9,'勾':9 };
+  const umap = { '十':10, '百':100, '千':1000, '万':10000 };
+  // 逐位读法（三二零零 / 六六三八 / 含数字混排）→ 直接拼成数字串
+  if (/^[零〇洞一幺二两三四五六七拐八九0-9]+$/.test(t)) {
+    let out = '';
+    for (const ch of t) out += (dmap[ch] != null ? dmap[ch] : ch);
+    return out;
+  }
+  // 数量读法（三千二 / 一百五 / 十五 / 两万三千）
+  let total = 0, num = 0, lastUnit = 0, zeroSeen = false, matched = false;
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i], next = t[i + 1];
+    if (dmap[ch] != null) {
+      matched = true; num = dmap[ch];
+      if (!next || (dmap[next] == null && !umap[next] && !/[0-9]/.test(next))) {
+        if (zeroSeen) { total += num; zeroSeen = false; }
+        else if (lastUnit >= 10) total += num * (lastUnit === 10000 ? 1000 : lastUnit / 10);
+        else total += num;
+        num = 0;
+      }
+    } else if (umap[ch]) {
+      matched = true; const u = umap[ch];
+      if (u === 10000) total = (total + num) * 10000;
+      else total += (num || 1) * u;
+      num = 0; lastUnit = u; zeroSeen = false;
+    } else if (ch === '零' || ch === '〇' || ch === '洞') {
+      matched = true; num = 0; zeroSeen = true;
+    }
+  }
+  total += num;
+  return matched ? String(total) : '';
+}
 function voiceValue(f, raw) {
   const k = f.key;
   if (k === '主副卡') {
@@ -1191,8 +1234,10 @@ function voiceValue(f, raw) {
     return m ? m[0] : voiceClean(raw).slice(0, 15);
   }
   if (f.type === 'num' || f.type === 'points' || f.type === 'money' || f.type === 'pct' || f.type === 'discount') {
-    const m = String(raw).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
-    return m ? m[0] : '';
+    const c = String(raw).replace(/,/g, '');
+    const m = c.match(/-?\d+(?:\.\d+)?/);
+    if (m) return m[0];
+    return voiceCN2Num(c); // 中文数字："三"→3、"三千二"→3200、"三二零零"→3200
   }
   return voiceClean(raw).replace(/^(张|个|块|元|次|人|条|分)+/, '').trim();
 }
@@ -1243,11 +1288,12 @@ function voiceDetectTarget(text) {
   return { ws: cur, tbl: null, named: false };
 }
 function voiceFindRow(ws, name) {
-  const n = String(name || '').trim();
+  const n = String(name || '').trim().toLowerCase(); // 不分大小写：A = a
   if (!n || !ws) return null;
-  return ws.rows.find(r => String(r['微信'] || '').trim() === n)
-      || ws.rows.find(r => String(r['微信'] || '').indexOf(n) >= 0)
-      || ws.rows.find(r => { const x = String(r['微信'] || '').trim(); return x && n.indexOf(x) >= 0; });
+  const low = x => String(x == null ? '' : x).trim().toLowerCase();
+  return ws.rows.find(r => low(r['微信']) === n)
+      || ws.rows.find(r => low(r['微信']).indexOf(n) >= 0)
+      || ws.rows.find(r => { const x = low(r['微信']); return x && n.indexOf(x) >= 0; });
 }
 // 中文数字读法 → 阿拉伯数字串（"六六三八"→"6638"，"幺"→1，"拐"→7，"勾"→9，"洞"→0）
 function voiceDigits(s) {
@@ -1286,14 +1332,8 @@ function voiceRenderPreview(fields, parsed, which) {
   const isMemberUpdate = info && info.isMember && info.mode === 'update';
   let tip = '';
   if (isMemberUpdate) {
-    if (info.status === 'noname') tip = '<div class="vr-msg warn">先说微信名，才知道改哪一行</div>';
-    else if (info.status === 'notfound') tip = '<div class="vr-msg warn">没找到「' + escapeHtml(info.spoken) + '」，没有写入</div>';
-    else if (info.status === 'multi') {
-      tip = '<div class="vr-msg">找到几个相近的，点一下选要改哪个：</div><div class="vr-cands">' +
-        info.cands.map((c, i) => '<button type="button" class="vr-cand" data-pick="' + i + '">' + escapeHtml(c.label) + '</button>').join('') + '</div>';
-    } else if (info.status === 'ok' && info.cands[info.picked]) {
-      tip = '<div class="vr-msg ok">将修改：<b>' + escapeHtml(info.cands[info.picked].label) + '</b> 那一行（只改下面有内容的格子，微信名不动）</div>';
-    }
+    if (info.status === 'noname') tip = '<div class="vr-msg warn">先在上面「改谁」选一个人</div>';
+    else if (info.status === 'ok') tip = '<div class="vr-msg ok">将修改：<b>' + escapeHtml(info.label || '') + '</b> 那一行（只改下面有内容的格子，微信名不动）</div>';
   }
   // 修改模式绝不显示"微信"这一格 —— 微信名只做定位钥匙，永不被改；新增模式仍可填微信名
   const editable = isMemberUpdate ? fields.filter(f => f.key !== '微信') : fields;
@@ -1302,17 +1342,34 @@ function voiceRenderPreview(fields, parsed, which) {
     '<div class="vr-row"><span class="vr-label hit">' + escapeHtml(f.label) + '</span>' +
     '<input class="vr-input" data-key="' + escapeHtml(f.key) + '" data-which="' + (which == null ? '' : which) + '" value="' + escapeHtml(parsed[f.key]) + '"></div>'
   ).join('');
-  const box = document.getElementById('voiceResults');
-  box.innerHTML = tip + rows;
-  box.querySelectorAll('.vr-cand').forEach(btn => btn.addEventListener('click', () => {
-    if (!voiceMatchInfo) return;
-    voiceMatchInfo.picked = Number(btn.dataset.pick);
-    voiceRenderPreview(fields, voiceCollectPreview(parsed), which);
-  }));
+  document.getElementById('voiceResults').innerHTML = tip + rows;
+}
+// 填「改谁」下拉：列出这张表所有微信名；表格里已选中某行则自动带出那一行
+function voiceWhoFill(ws) {
+  const sel = document.getElementById('voiceWho');
+  if (!ws || !ws.rows) { sel.innerHTML = '<option value="">（选一个人）</option>'; return; }
+  const opts = ws.rows.map((r, i) => ({ i: i, n: String(r['微信'] == null ? '' : r['微信']).trim() })).filter(x => x.n);
+  sel.innerHTML = '<option value="">（选一个人）</option>' +
+    opts.map(x => '<option value="' + x.i + '">' + escapeHtml(x.n) + '</option>').join('');
+  // 表格当前选中行：selOi 格式 "wsId|tbl:i"，tbl=0 才是会员主表
+  const m = /^(.+)\|(\d+):(\d+)$/.exec(selOi || '');
+  if (m && m[1] === ws.id && m[2] === '0' && opts.some(x => x.i === Number(m[3]))) {
+    sel.value = m[3];
+  }
+}
+// 修改模式 + 会员表才显示「改谁」；新增模式或买单表隐藏
+function syncVoiceWhoMode() {
+  const mode = document.querySelector('input[name="voiceMode"]:checked').value;
+  const tst = state.worksheets.find(w => w.id === document.getElementById('voiceTarget').value) || activeWs();
+  const isMaidan = tst && tst.fields && tst.fields[0] && tst.fields[0].key === '原价';
+  document.getElementById('voiceWhoWrap').hidden = (mode !== 'update' || isMaidan);
 }
 function openVoice() {
   const ws = activeWs(), sel = document.getElementById('voiceTarget');
   sel.innerHTML = state.worksheets.map(w => '<option value="' + w.id + '"' + (w.id === ws.id ? ' selected' : '') + '>' + escapeHtml(w.name) + '</option>').join('');
+  const tst = state.worksheets.find(w => w.id === sel.value) || ws;
+  voiceWhoFill(tst);
+  syncVoiceWhoMode();
   document.getElementById('voiceText').value = '';
   document.getElementById('voiceResults').innerHTML = '';
   document.getElementById('voiceModal').classList.add('open');
@@ -1337,28 +1394,15 @@ function voiceAutoRecognize() {
   const parsed = voiceParse(text, F);
   const mode = document.querySelector('input[name="voiceMode"]:checked').value;
   const isMember = !(t.tbl === 0 || t.tbl === 1 || t.tbl === 2); // 会员表（非买单三张子表）
-  // 会员表 + 修改模式：用微信名定位那一行（数字尾号走容错，名字走原逻辑）
+  // 会员表 + 修改模式：人是「改谁」下拉亲手选的，不再靠语音猜名字
   if (isMember && mode === 'update' && t.ws && t.ws.rows) {
-    const spoken = String(parsed['微信'] || '').trim();
-    if (!spoken) {
-      voiceMatchInfo = { ws: t.ws, isMember: true, mode, spoken: '', cands: [], picked: -1, status: 'noname', parsed };
-    } else {
-      const m = voiceMatchRows(t.ws, spoken);
-      if (m && m.exact.length) {
-        voiceMatchInfo = { ws: t.ws, isMember: true, mode, spoken, cands: m.exact, picked: 0, status: 'ok', parsed };
-      } else if (m && m.near.length) {
-        voiceMatchInfo = { ws: t.ws, isMember: true, mode, spoken, cands: m.near, picked: -1, status: 'multi', parsed };
-      } else if (m) {
-        voiceMatchInfo = { ws: t.ws, isMember: true, mode, spoken, cands: [], picked: -1, status: 'notfound', parsed };
-      } else {
-        // 说的不是数字（名字/SE编号）→ 用原来的精确/包含查找
-        const row = voiceFindRow(t.ws, spoken);
-        if (row) voiceMatchInfo = { ws: t.ws, isMember: true, mode, spoken, cands: [row], picked: 0, status: 'ok', parsed };
-        else voiceMatchInfo = { ws: t.ws, isMember: true, mode, spoken, cands: [], picked: -1, status: 'notfound', parsed };
-      }
-    }
+    const whoSel = document.getElementById('voiceWho');
+    const idx = whoSel && whoSel.value !== '' ? Number(whoSel.value) : -1;
+    const row = idx >= 0 ? t.ws.rows[idx] : null;
+    if (row) voiceMatchInfo = { ws: t.ws, isMember: true, mode, row: row, label: String(row['微信'] || '').trim(), status: 'ok', parsed };
+    else voiceMatchInfo = { ws: t.ws, isMember: true, mode, row: null, label: '', status: 'noname', parsed };
   } else {
-    voiceMatchInfo = { ws: t.ws, isMember: false, mode, cands: [], picked: -1, status: 'skip', parsed };
+    voiceMatchInfo = { ws: t.ws, isMember: false, mode, row: null, status: 'skip', parsed };
   }
   voiceRenderPreview(F, parsed, t.tbl);
 }
@@ -1368,6 +1412,7 @@ document.getElementById('voiceText').addEventListener('input', () => {
   voiceTimer = setTimeout(voiceAutoRecognize, 450);
 });
 document.querySelectorAll('input[name="voiceMode"]').forEach(el => el.addEventListener('change', () => {
+  syncVoiceWhoMode();
   const r = document.getElementById('voiceResults');
   if (!r.querySelector('.vr-row') && !r.querySelector('.vr-msg')) return;
   // 切换模式后重新定位（修改要显示"将改哪一行"，新增则不需要），保留用户手改过的值
@@ -1377,7 +1422,18 @@ document.querySelectorAll('input[name="voiceMode"]').forEach(el => el.addEventLi
     if (keep[inp.dataset.key] != null && inp.value === '') inp.value = keep[inp.dataset.key];
   });
 }));
+// 换人：立刻重算提示（"将修改：谁"），保留已识别的值
+document.getElementById('voiceWho').addEventListener('change', () => {
+  const keep = voiceCollectPreview();
+  voiceAutoRecognize();
+  document.querySelectorAll('#voiceResults .vr-input').forEach(inp => {
+    if (keep[inp.dataset.key] != null && inp.value === '') inp.value = keep[inp.dataset.key];
+  });
+});
 document.getElementById('voiceTarget').addEventListener('change', () => {
+  const tst = state.worksheets.find(w => w.id === document.getElementById('voiceTarget').value) || activeWs();
+  voiceWhoFill(tst);
+  syncVoiceWhoMode();
   const r = document.getElementById('voiceResults');
   if (r.querySelector('.vr-row')) voiceAutoRecognize();
 });
@@ -1415,18 +1471,16 @@ document.getElementById('btnVoiceApply').addEventListener('click', () => {
     if (useMode === 'update') {
       // 保险：若还没识别过（输入后立刻点确认），用当前文字现算一次定位
       if (!voiceMatchInfo) voiceAutoRecognize();
-      // 用识别阶段已定位好的行；微信名只做钥匙，绝不在写入内容里
+      // 人 = 「改谁」下拉亲手选的那一行，与语音内容无关
       const info = voiceMatchInfo;
-      if (!info || !info.isMember) { toast('先说微信名，才知道改哪一行'); return; }
-      if (info.status === 'notfound') { toast('没找到「' + info.spoken + '」，没有写入'); return; }
-      if (info.status === 'noname') { toast('先说微信名，才知道改哪一行'); return; }
-      if (info.status === 'multi' && info.picked < 0) { toast('先点一下选要改哪一行'); return; }
-      const row = info.cands[info.picked];
-      if (!row) { toast('没找到「' + info.spoken + '」，没有写入'); return; }
+      if (!info || !info.isMember) { toast('先在上面「改谁」选一个人'); return; }
+      if (info.status === 'noname' || !info.row) { toast('先在上面「改谁」选一个人'); return; }
+      const row = info.row;
       delete vals['微信']; // 铁律：微信名本身永不改动
       if (!Object.keys(vals).length) { toast('没有要改的内容'); return; }
       snapshot();
       Object.assign(row, vals);
+      selOi = ws.id + '|0:' + t.ws.rows.indexOf(row); applySelection(); // 改完保持这一行选中
     } else {
       // 新增
       snapshot();
