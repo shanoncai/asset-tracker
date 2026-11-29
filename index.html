@@ -163,6 +163,12 @@ table.asset tfoot td.num{text-align:center;}
 .vr-label.hit{color:var(--color-success);}
 .vr-input{flex:1;min-width:0;height:30px;font-size:16px;font-family:inherit;padding:0 8px;border:1px solid var(--color-border-strong);border-radius:7px;background:#fff;color:var(--color-ink);}
 .vr-input:focus{outline:none;border-color:var(--color-focus);box-shadow:0 0 0 3px rgba(99,91,255,.18);}
+.vr-msg{font-size:12px;line-height:1.5;padding:7px 9px;border-radius:7px;margin:6px 0;background:var(--color-surface-sunken);color:var(--color-gray-700);}
+.vr-msg.ok{background:#e8f8ef;color:#16794c;border:1px solid #bfe8cf;}
+.vr-msg.warn{background:#fff5e6;color:#a35c00;border:1px solid #f6d9a8;}
+.vr-cands{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px;}
+.vr-cand{height:32px;padding:0 13px;font-size:13px;font-family:inherit;font-weight:600;border:1px solid #c9c4ff;border-radius:7px;background:#fff;color:var(--color-primary);cursor:pointer;touch-action:manipulation;}
+.vr-cand:active{background:var(--color-primary-soft);}
 
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--color-brand-dark);color:#fff;padding:8px 16px;border-radius:8px;font-size:12.5px;z-index:80;opacity:0;transition:.2s;pointer-events:none;bottom:calc(20px + env(safe-area-inset-bottom));}
 .toast.show{opacity:1;}
@@ -237,11 +243,11 @@ table.asset.maidan-new .cfg-input{width:58px;}
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="巴奴会员">
-<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjoi5be05aW05Lya5ZGYIiwic2hvcnRfbmFtZSI6IuW3tOWltOS8muWRmCIsImRlc2NyaXB0aW9uIjoi5aSa5Lya5ZGY6LWE5Lqn6L+96Liq77yI56ev5YiGIC8g5Lmw5Y2VIC8g5o6S6Zif5Yi477yJ5a6e5pe26L+96Liq6Z2i5p2/Iiwic3RhcnRfdXJsIjoiLj92PTg5Iiwic2NvcGUiOiIuIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJvcmllbnRhdGlvbiI6ImFueSIsImJhY2tncm91bmRfY29sb3IiOiIjZmFmYmZjIiwidGhlbWVfY29sb3IiOiIjNjM1YmZmIiwiaWNvbnMiOlt7InNyYyI6Imljb24ucG5nIiwic2l6ZXMiOiIxODB4MTgwIiwidHlwZSI6ImltYWdlL3BuZyIsInB1cnBvc2UiOiJhbnkgbWFza2FibGUifV19">
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjoi5be05aW05Lya5ZGYIiwic2hvcnRfbmFtZSI6IuW3tOWltOS8muWRmCIsImRlc2NyaXB0aW9uIjoi5aSa5Lya5ZGY6LWE5Lqn6L+96Liq77yI56ev5YiGIC8g5Lmw5Y2VIC8g5o6S6Zif5Yi477yJ5a6e5pe26L+96Liq6Z2i5p2/Iiwic3RhcnRfdXJsIjoiLj92PTkwIiwic2NvcGUiOiIuIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJvcmllbnRhdGlvbiI6ImFueSIsImJhY2tncm91bmRfY29sb3IiOiIjZmFmYmZjIiwidGhlbWVfY29sb3IiOiIjNjM1YmZmIiwiaWNvbnMiOlt7InNyYyI6Imljb24ucG5nIiwic2l6ZXMiOiIxODB4MTgwIiwidHlwZSI6ImltYWdlL3BuZyIsInB1cnBvc2UiOiJhbnkgbWFza2FibGUifV19">
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAC5klEQVR4nO3cQW7bQBAAQSrIL+2b+Swe80/lqnMQizPtqhcQO+31EiL28fXxfB4Q8evuB4D/SdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFJ+H8tcf+5+gp/n/DzWeGy4TlfEc5zD4x4dtJDnOoeGPfYMLebZrqFHv5FBT10s5s9pXNATF4k98xoV9LTFYd/cxgQ9aVHYO78RQU9ZDPbP8fagJywCnXneHjRkgr77r5neXO3QpAialNuCdtxou246dtihSVn3PXThqzT/nb6PHZoUQZMiaFIETYqgSRE0KYImRdCkCJqUtb8UTr0XovTs18LPe+3QpAiaFEGTImhS1r4Ubnlh8fnoe9mhSRE0KYImRdCkCJoUQZMiaFIETYqgSRE0KWuvAttyx/LmZ7+WXLf2yg5NiqBJETQpgiZl7UvhlhcW90O/lx2aFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTsvYqsC13LG9+9mvJdWuv7NCkCJoUQZMiaFLWvhRueWFxP/R72aFJETQpgiZF0KQImhRBkyJoUgRNiqBJWftL4RZbftGssEOTclvQWz5yZ9d87dCkCJqUW4N27Gg6bzxO2qFJuT1ou3TL+fnDg56wCHTmOCLoKYvB/vmNCXrSorB3bqOCnrY47JvXuKAnLhJ75jQy6KmLxfz5PL4+ns9jOF+szXEODXlV0K/E/X7n8IhXBw0rz9DwLwRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETRHyV+2bFUdfdXCgQAAAABJRU5ErkJggg==">
 </head>
 <body>
-<div class="ver-tag" id="verTag">v89</div>
+<div class="ver-tag" id="verTag">v90</div>
 <div class="container">
   <div class="ws-bar" id="tabs"></div>
   <div class="table-wrap" id="tableMount"></div>
@@ -1208,7 +1214,7 @@ function voiceParse(text, fields) {
     const head = voiceClean(hits.length ? src.slice(0, hits[0].start) : src)
       .replace(/^(帮我|请|麻烦)?(记一下|记录一下|记录|新增|添加|加一条|新建|填一下|录入|记)+/, '')
       .replace(/^(一条|一行|一条记录)/, '').trim();
-    if (head && !/^\d+$/.test(head)) vals['微信'] = head.slice(0, 20);
+    if (head) vals['微信'] = head.slice(0, 20); // 纯数字尾号现在也能当名字（如"6638 积分3200"）
   }
   if (keys.indexOf('等级') >= 0 && vals['等级'] == null) {
     const mm = src.match(/(?:VIP|V|v)\s*\d+|肚神/i);
@@ -1243,17 +1249,66 @@ function voiceFindRow(ws, name) {
       || ws.rows.find(r => String(r['微信'] || '').indexOf(n) >= 0)
       || ws.rows.find(r => { const x = String(r['微信'] || '').trim(); return x && n.indexOf(x) >= 0; });
 }
-function voiceCollectPreview() {
-  const vals = {};
+// 中文数字读法 → 阿拉伯数字串（"六六三八"→"6638"，"幺"→1，"拐"→7，"勾"→9，"洞"→0）
+function voiceDigits(s) {
+  const map = { '零':'0','〇':'0','洞':'0','一':'1','幺':'1','二':'2','两':'2','三':'3','四':'4','五':'5','六':'6','七':'7','拐':'7','八':'8','九':'9','勾':'9' };
+  return String(s == null ? '' : s).replace(/[零〇洞一幺二两三七八九四五六拐勾]/g, ch => map[ch] || ch).replace(/\D/g, '');
+}
+// 按"你说的尾号"在微信列找最相近的行（只认纯数字尾号）：
+// 完全一样→直接认；位数相同且只差一位→候选；位数不同→不算同一个。返回 {exact, near[]}
+function voiceMatchRows(ws, spoken) {
+  if (/[A-Za-z]/.test(String(spoken || ''))) return null; // 含字母（SE2、A 等编号）→ 不接管，交回原逻辑
+  const q = voiceDigits(spoken);
+  if (!q) return null; // 说的不是数字也不是中文数字 → 不接管
+  const rows = ws.rows || [];
+  const exact = [], near = [];
+  rows.forEach((r, i) => {
+    const cell = String(r['微信'] == null ? '' : r['微信']).trim();
+    const d = voiceDigits(cell);
+    if (!d || d.length !== q.length) return; // 位数不同不当同一个
+    let diff = 0;
+    for (let k = 0; k < d.length; k++) { if (d[k] !== q[k]) diff++; }
+    if (diff === 0) exact.push({ row: r, index: i, label: cell });
+    else if (diff === 1) near.push({ row: r, index: i, label: cell });
+  });
+  return { exact: exact, near: near, query: q };
+}
+// 全局：当前选中的候选行索引（点选后写入用），-1 表示还没选
+let voicePicked = -1;
+function voiceCollectPreview(base) {
+  const vals = Object.assign({}, base || {});
   document.querySelectorAll('#voiceResults .vr-input').forEach(inp => { const t = inp.value.trim(); if (t) vals[inp.dataset.key] = t; });
   return vals;
 }
+let voiceMatchInfo = null; // 微信名定位结果：{ws,isMember,mode,spoken,cands,picked,status,parsed}
 function voiceRenderPreview(fields, parsed, which) {
-  const hit = fields.filter(f => parsed[f.key] != null && String(parsed[f.key]).trim() !== '');
-  document.getElementById('voiceResults').innerHTML = hit.map(f =>
+  const info = voiceMatchInfo;
+  const isMemberUpdate = info && info.isMember && info.mode === 'update';
+  let tip = '';
+  if (isMemberUpdate) {
+    if (info.status === 'noname') tip = '<div class="vr-msg warn">先说微信名，才知道改哪一行</div>';
+    else if (info.status === 'notfound') tip = '<div class="vr-msg warn">没找到「' + escapeHtml(info.spoken) + '」，没有写入</div>';
+    else if (info.status === 'multi') {
+      tip = '<div class="vr-msg">找到几个相近的，点一下选要改哪个：</div><div class="vr-cands">' +
+        info.cands.map((c, i) => '<button type="button" class="vr-cand" data-pick="' + i + '">' + escapeHtml(c.label) + '</button>').join('') + '</div>';
+    } else if (info.status === 'ok' && info.cands[info.picked]) {
+      tip = '<div class="vr-msg ok">将修改：<b>' + escapeHtml(info.cands[info.picked].label) + '</b> 那一行（只改下面有内容的格子，微信名不动）</div>';
+    }
+  }
+  // 修改模式绝不显示"微信"这一格 —— 微信名只做定位钥匙，永不被改；新增模式仍可填微信名
+  const editable = isMemberUpdate ? fields.filter(f => f.key !== '微信') : fields;
+  const hit = editable.filter(f => parsed[f.key] != null && String(parsed[f.key]).trim() !== '');
+  const rows = hit.map(f =>
     '<div class="vr-row"><span class="vr-label hit">' + escapeHtml(f.label) + '</span>' +
-    '<input class="vr-input" data-key="' + escapeHtml(f.key) + '" data-which="' + (which || '') + '" value="' + escapeHtml(parsed[f.key]) + '"></div>'
+    '<input class="vr-input" data-key="' + escapeHtml(f.key) + '" data-which="' + (which == null ? '' : which) + '" value="' + escapeHtml(parsed[f.key]) + '"></div>'
   ).join('');
+  const box = document.getElementById('voiceResults');
+  box.innerHTML = tip + rows;
+  box.querySelectorAll('.vr-cand').forEach(btn => btn.addEventListener('click', () => {
+    if (!voiceMatchInfo) return;
+    voiceMatchInfo.picked = Number(btn.dataset.pick);
+    voiceRenderPreview(fields, voiceCollectPreview(parsed), which);
+  }));
 }
 function openVoice() {
   const ws = activeWs(), sel = document.getElementById('voiceTarget');
@@ -1263,7 +1318,7 @@ function openVoice() {
   document.getElementById('voiceModal').classList.add('open');
   setTimeout(() => { document.getElementById('voiceText').focus(); }, 80);
 }
-function closeVoice() { clearTimeout(voiceTimer); document.getElementById('voiceModal').classList.remove('open'); }
+function closeVoice() { clearTimeout(voiceTimer); voiceMatchInfo = null; document.getElementById('voiceModal').classList.remove('open'); }
 
 document.getElementById('btnVoice').addEventListener('click', openVoice);
 document.getElementById('btnVoiceCancel').addEventListener('click', closeVoice);
@@ -1276,10 +1331,36 @@ function voiceFieldsFor(t) {
 function voiceAutoRecognize() {
   const text = document.getElementById('voiceText').value.trim();
   const box = document.getElementById('voiceResults');
-  if (!text) { box.innerHTML = ''; return; }
+  if (!text) { box.innerHTML = ''; voiceMatchInfo = null; return; }
   const t = voiceDetectTarget(text);
   const F = voiceFieldsFor(t);
-  voiceRenderPreview(F, voiceParse(text, F), t.tbl);
+  const parsed = voiceParse(text, F);
+  const mode = document.querySelector('input[name="voiceMode"]:checked').value;
+  const isMember = !(t.tbl === 0 || t.tbl === 1 || t.tbl === 2); // 会员表（非买单三张子表）
+  // 会员表 + 修改模式：用微信名定位那一行（数字尾号走容错，名字走原逻辑）
+  if (isMember && mode === 'update' && t.ws && t.ws.rows) {
+    const spoken = String(parsed['微信'] || '').trim();
+    if (!spoken) {
+      voiceMatchInfo = { ws: t.ws, isMember: true, mode, spoken: '', cands: [], picked: -1, status: 'noname', parsed };
+    } else {
+      const m = voiceMatchRows(t.ws, spoken);
+      if (m && m.exact.length) {
+        voiceMatchInfo = { ws: t.ws, isMember: true, mode, spoken, cands: m.exact, picked: 0, status: 'ok', parsed };
+      } else if (m && m.near.length) {
+        voiceMatchInfo = { ws: t.ws, isMember: true, mode, spoken, cands: m.near, picked: -1, status: 'multi', parsed };
+      } else if (m) {
+        voiceMatchInfo = { ws: t.ws, isMember: true, mode, spoken, cands: [], picked: -1, status: 'notfound', parsed };
+      } else {
+        // 说的不是数字（名字/SE编号）→ 用原来的精确/包含查找
+        const row = voiceFindRow(t.ws, spoken);
+        if (row) voiceMatchInfo = { ws: t.ws, isMember: true, mode, spoken, cands: [row], picked: 0, status: 'ok', parsed };
+        else voiceMatchInfo = { ws: t.ws, isMember: true, mode, spoken, cands: [], picked: -1, status: 'notfound', parsed };
+      }
+    }
+  } else {
+    voiceMatchInfo = { ws: t.ws, isMember: false, mode, cands: [], picked: -1, status: 'skip', parsed };
+  }
+  voiceRenderPreview(F, parsed, t.tbl);
 }
 // 语音转文字/打字都会触发 input：防抖 450ms，等整句输入完再识别，避免逐字插入时预览乱跳
 document.getElementById('voiceText').addEventListener('input', () => {
@@ -1288,8 +1369,13 @@ document.getElementById('voiceText').addEventListener('input', () => {
 });
 document.querySelectorAll('input[name="voiceMode"]').forEach(el => el.addEventListener('change', () => {
   const r = document.getElementById('voiceResults');
-  if (!r.querySelector('.vr-row')) return;
-  voiceRenderPreview((activeWs().fields || FIELDS).filter(f => !f.compute), voiceCollectPreview(), '');
+  if (!r.querySelector('.vr-row') && !r.querySelector('.vr-msg')) return;
+  // 切换模式后重新定位（修改要显示"将改哪一行"，新增则不需要），保留用户手改过的值
+  const keep = voiceCollectPreview();
+  voiceAutoRecognize();
+  document.querySelectorAll('#voiceResults .vr-input').forEach(inp => {
+    if (keep[inp.dataset.key] != null && inp.value === '') inp.value = keep[inp.dataset.key];
+  });
 }));
 document.getElementById('voiceTarget').addEventListener('change', () => {
   const r = document.getElementById('voiceResults');
@@ -1324,16 +1410,28 @@ document.getElementById('btnVoiceApply').addEventListener('click', () => {
     snapshot();
     const nr = blankMaidanRow(); Object.assign(nr, vals); ws.rows.push(nr);
   } else {
+    // 会员表
     const useMode = mode;
-    let row = null;
     if (useMode === 'update') {
-      const name = String(vals['微信'] || '').trim();
-      row = voiceFindRow(ws, name);
-      if (!row) { toast(name ? '没找到「' + name + '」，没有写入' : '先说出微信名，才能找到要改的人'); return; }
+      // 保险：若还没识别过（输入后立刻点确认），用当前文字现算一次定位
+      if (!voiceMatchInfo) voiceAutoRecognize();
+      // 用识别阶段已定位好的行；微信名只做钥匙，绝不在写入内容里
+      const info = voiceMatchInfo;
+      if (!info || !info.isMember) { toast('先说微信名，才知道改哪一行'); return; }
+      if (info.status === 'notfound') { toast('没找到「' + info.spoken + '」，没有写入'); return; }
+      if (info.status === 'noname') { toast('先说微信名，才知道改哪一行'); return; }
+      if (info.status === 'multi' && info.picked < 0) { toast('先点一下选要改哪一行'); return; }
+      const row = info.cands[info.picked];
+      if (!row) { toast('没找到「' + info.spoken + '」，没有写入'); return; }
+      delete vals['微信']; // 铁律：微信名本身永不改动
+      if (!Object.keys(vals).length) { toast('没有要改的内容'); return; }
+      snapshot();
+      Object.assign(row, vals);
+    } else {
+      // 新增
+      snapshot();
+      const nr = voiceBlankRow(ws); Object.assign(nr, vals); ws.rows.push(nr);
     }
-    snapshot();
-    if (useMode === 'update') Object.assign(row, vals);
-    else { const nr = voiceBlankRow(ws); Object.assign(nr, vals); ws.rows.push(nr); }
   }
   save(); renderTabs(); renderTable(); closeVoice();
   toast('已填入 ' + Object.keys(vals).length + ' 个字段');
